@@ -1,9 +1,5 @@
 # Pipeline de entrenamiento, validación y clasificador base
 
-**Curso:** Deep Learning – Coderhouse  
-**Proyecto:** Pre-entrega – Unidad 5  
-**Lenguaje:** Python
-
 ## 1. Descripción del proyecto
 
 Este proyecto desarrolla un pipeline de entrenamiento y validación de una red neuronal utilizando PyTorch y el conjunto de datos Iris.
