@@ -94,9 +94,9 @@ Durante el entrenamiento se utilizan:
 
 En cada época se realiza la propagación hacia adelante, el cálculo de la pérdida, la retropropagación y la actualización de los parámetros.
 
-La validación se ejecuta con `model.eval()` y `torch.no_grad()`, evitando el cálculo de gradientes durante esta etapa.
+La evaluación se realiza mediante una función independiente llamada `evaluate()`, que utiliza `model.eval()` y `torch.no_grad()` para evaluar el modelo sin calcular gradientes durante esta etapa.
 
-Archivo: `src/train.py`
+En cada época se registran las métricas de entrenamiento y validación: Loss y Accuracy. Al finalizar la evaluación, el modelo vuelve al modo entrenamiento.
 
 ## 5. Tecnologías y herramientas
 
@@ -122,6 +122,10 @@ pipeline-deep-learning/
 │
 ├── data/
 │
+├── imagen/
+│   ├── accuracy_curve.png
+│   └── loss_curve.png
+│
 └── src/
     ├── data.py
     ├── model.py
@@ -134,7 +138,7 @@ pipeline-deep-learning/
 ### 7.1 Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/cristinalaboral-sis/pipeline-deep-learning.git
 cd pipeline-deep-learning
 ```
 
@@ -212,7 +216,7 @@ Ambas curvas mantienen valores cercanos, lo que indica una evolución similar en
 
 ### 8.3 Interpretación de Accuracy
 
-La precisión mejora progresivamente durante el entrenamiento y alcanza aproximadamente un 60 % tanto en entrenamiento como en validación.
+El Accuracy mejora progresivamente durante el entrenamiento y alcanza aproximadamente un 60 % tanto en entrenamiento como en validación.
 
 La curva de validación presenta variaciones más marcadas debido a que se calcula sobre un conjunto reducido de 30 registros.
 
