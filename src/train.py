@@ -8,6 +8,19 @@ from sklearn.model_selection import train_test_split
 from data import load_data
 from model import IrisClassifier
 
+# Función de evaluación del modelo
+def evaluate(model, X_val, y_val, criterion):
+
+    model.eval()
+
+    with torch.no_grad():
+        val_outputs = model(X_val)
+        val_loss = criterion(val_outputs, y_val)
+
+        val_predictions = val_outputs.argmax(dim=1)
+        val_accuracy = (val_predictions == y_val).float().mean()
+
+    return val_loss.item(), val_accuracy.item()
 
 def main():
 
@@ -97,23 +110,13 @@ def main():
         train_accuracies.append(accuracy.item())
 
         # Evaluar el modelo con los datos de validación
-        model.eval()
+        val_loss, val_accuracy = evaluate(
+            model, X_val, y_val, criterion
+        )
 
-        with torch.no_grad():
-
-            val_outputs = model(X_val)
-
-            val_loss = criterion(val_outputs, y_val)
-
-            val_predictions = val_outputs.argmax(dim=1)
-
-            val_accuracy = (
-                (val_predictions == y_val).float().mean()
-            )
-
-            # Registrar métricas de validación
-            val_losses.append(val_loss.item())
-            val_accuracies.append(val_accuracy.item())
+        # Registrar métricas de validación
+        val_losses.append(val_loss)
+        val_accuracies.append(val_accuracy)
 
         # Volver al modo entrenamiento
         model.train()
@@ -124,8 +127,8 @@ def main():
                 f"Época [{epoch + 1}/{epochs}] "
                 f"- Train Loss: {loss.item():.4f} "
                 f"- Train Accuracy: {accuracy.item():.4f} "
-                f"- Val Loss: {val_loss.item():.4f} "
-                f"- Val Accuracy: {val_accuracy.item():.4f}"
+                f"- Val Loss: {val_loss:.4f} "
+                f"- Val Accuracy: {val_accuracy:.4f}"
             )
 
     # Comprobar métricas registradas
